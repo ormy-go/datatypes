@@ -6,7 +6,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/jinzhu/now v1.1.5
 	github.com/ormy-go/mysql v0.1.0
-	github.com/ormy-go/ormy v0.1.0
+	github.com/ormy-go/ormy v0.2.0
 	github.com/ormy-go/postgres v0.1.0
 	github.com/ormy-go/sqlite v0.1.0
 	github.com/ormy-go/sqlserver v0.1.0

@@ -45,8 +45,8 @@ github.com/microsoft/go-mssqldb v1.12.0 h1:Jwg/8jz2MKlFOYf4Oj7wMOQuTpCLrP4PIx0aI
 github.com/microsoft/go-mssqldb v1.12.0/go.mod h1:iYsISdcqI4Tf8x/JwwkHfBu5pxtSD6lSJB8tCrOoo6E=
 github.com/ormy-go/mysql v0.1.0 h1:p24mvNKYc3rLZwG4Y1iJ0Koc3pABF9HGq4Giysoe1nQ=
 github.com/ormy-go/mysql v0.1.0/go.mod h1:vcuCjndUAAtzInQQhV2toaW9NxD3kD4rOIwzojkobuU=
-github.com/ormy-go/ormy v0.1.0 h1:h5ju592AAI8oA56QezQ+x2+yBWfT/WPNElmXqsTX/f0=
-github.com/ormy-go/ormy v0.1.0/go.mod h1:O379Zjv0lcjb6/GeAi7abFwaxtT/JwpuWuB8DYir88Y=
+github.com/ormy-go/ormy v0.2.0 h1:R7FwCnMrDiJLDDVvI9WnDqB5UnD4JfGsZVxowlHrLTM=
+github.com/ormy-go/ormy v0.2.0/go.mod h1:O379Zjv0lcjb6/GeAi7abFwaxtT/JwpuWuB8DYir88Y=
 github.com/ormy-go/postgres v0.1.0 h1:shaLSfQ1nuHmN88tyWzvdwp5QO9ysg2aDObBzyJDTLU=
 github.com/ormy-go/postgres v0.1.0/go.mod h1:qhHLT3wG0HNMPoLDS0NX5zetfArgZ7gVkPp8MjuN0EM=
 github.com/ormy-go/sqlite v0.1.0 h1:jWuXEUWqp0cbZrsy0qys4T+wnlb9ZunnjNZ/Mu3XLIA=
