@@ -4,9 +4,9 @@ import (
 	"database/sql/driver"
 	"testing"
 
-	"gorm.io/datatypes"
-	"gorm.io/gorm"
-	. "gorm.io/gorm/utils/tests"
+	"github.com/ormy-go/datatypes"
+	"github.com/ormy-go/ormy"
+	. "github.com/ormy-go/ormy/utils/tests"
 )
 
 var _ driver.Valuer = &datatypes.JSONType[[]int]{}
@@ -28,7 +28,7 @@ func TestJSONType(t *testing.T) {
 			Role  string
 		}
 		type UserWithJSON struct {
-			gorm.Model
+			ormy.Model
 			Name       string
 			Attributes datatypes.JSONType[Attribute]
 		}
@@ -137,7 +137,7 @@ func TestJSONSlice(t *testing.T) {
 			Score float64
 		}
 		type UserWithJSON2 struct {
-			gorm.Model
+			ormy.Model
 			Name string
 			Tags datatypes.JSONSlice[Tag]
 		}

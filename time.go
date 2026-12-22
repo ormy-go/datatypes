@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"gorm.io/gorm"
-	"gorm.io/gorm/schema"
+	"github.com/ormy-go/ormy"
+	"github.com/ormy-go/ormy/schema"
 )
 
 // Time is time data type.
@@ -34,7 +34,7 @@ func (Time) GormDataType() string {
 }
 
 // GormDBDataType returns gorm DB data type based on the current using database.
-func (Time) GormDBDataType(db *gorm.DB, field *schema.Field) string {
+func (Time) GormDBDataType(db *ormy.DB, field *schema.Field) string {
 	switch db.Dialector.Name() {
 	case "mysql":
 		return "TIME"

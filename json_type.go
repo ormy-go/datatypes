@@ -6,9 +6,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"gorm.io/gorm"
-	"gorm.io/gorm/clause"
-	"gorm.io/gorm/schema"
+	"github.com/ormy-go/ormy"
+	"github.com/ormy-go/ormy/clause"
+	"github.com/ormy-go/ormy/schema"
 )
 
 // JSONType give a generic data type for json encoded data.
@@ -66,7 +66,7 @@ func (JSONType[T]) GormDataType() string {
 }
 
 // GormDBDataType gorm db data type
-func (JSONType[T]) GormDBDataType(db *gorm.DB, field *schema.Field) string {
+func (JSONType[T]) GormDBDataType(db *ormy.DB, field *schema.Field) string {
 	switch db.Dialector.Name() {
 	case "sqlite":
 		return "JSON"
@@ -78,17 +78,17 @@ func (JSONType[T]) GormDBDataType(db *gorm.DB, field *schema.Field) string {
 	return ""
 }
 
-func (js JSONType[T]) GormValue(ctx context.Context, db *gorm.DB) clause.Expr {
+func (js JSONType[T]) GormValue(ctx context.Context, db *ormy.DB) clause.Expr {
 	data, _ := js.MarshalJSON()
 
 	switch db.Dialector.Name() {
 	case "mysql":
 		if !isMariaDB(db.Dialector) {
-			return gorm.Expr("CAST(? AS JSON)", string(data))
+			return ormy.Expr("CAST(? AS JSON)", string(data))
 		}
 	}
 
-	return gorm.Expr("?", string(data))
+	return ormy.Expr("?", string(data))
 }
 
 // JSONSlice give a generic data type for json encoded slice data.
@@ -134,7 +134,7 @@ func (JSONSlice[T]) GormDataType() string {
 }
 
 // GormDBDataType gorm db data type
-func (JSONSlice[T]) GormDBDataType(db *gorm.DB, field *schema.Field) string {
+func (JSONSlice[T]) GormDBDataType(db *ormy.DB, field *schema.Field) string {
 	switch db.Dialector.Name() {
 	case "sqlite":
 		return "JSON"
@@ -146,18 +146,18 @@ func (JSONSlice[T]) GormDBDataType(db *gorm.DB, field *schema.Field) string {
 	return ""
 }
 
-func (j JSONSlice[T]) GormValue(ctx context.Context, db *gorm.DB) clause.Expr {
+func (j JSONSlice[T]) GormValue(ctx context.Context, db *ormy.DB) clause.Expr {
 	if j == nil {
-		return gorm.Expr("NULL")
+		return ormy.Expr("NULL")
 	}
 	data, _ := json.Marshal(j)
 
 	switch db.Dialector.Name() {
 	case "mysql":
 		if !isMariaDB(db.Dialector) {
-			return gorm.Expr("CAST(? AS JSON)", string(data))
+			return ormy.Expr("CAST(? AS JSON)", string(data))
 		}
 	}
 
-	return gorm.Expr("?", string(data))
+	return ormy.Expr("?", string(data))
 }

@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"strings"
 
-	"gorm.io/gorm"
-	"gorm.io/gorm/schema"
+	"github.com/ormy-go/ormy"
+	"github.com/ormy-go/ormy/schema"
 )
 
 type URL url.URL
@@ -40,7 +40,7 @@ func (URL) GormDataType() string {
 	return "url"
 }
 
-func (URL) GormDBDataType(db *gorm.DB, field *schema.Field) string {
+func (URL) GormDBDataType(db *ormy.DB, field *schema.Field) string {
 	return "TEXT"
 }
 

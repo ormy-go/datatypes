@@ -1,14 +1,16 @@
 # GORM Data Types
 
+A fork of [gorm.io/datatypes](https://github.com/go-gorm/datatypes) for [ormy](https://github.com/ormy-go/ormy). To switch, change the import path to `github.com/ormy-go/datatypes`.
+
 ## JSON
 
 sqlite, mysql, postgres supported
 
 ```go
-import "gorm.io/datatypes"
+import "github.com/ormy-go/datatypes"
 
 type UserWithJSON struct {
-	gorm.Model
+	ormy.Model
 	Name       string
 	Attributes datatypes.JSON
 }
@@ -31,7 +33,6 @@ db.Find(&user, datatypes.JSONQuery("attributes").HasKey("orgs", "orga"))
 // SELECT * FROM "user" WHERE "attributes"::jsonb ? 'role'
 // SELECT * FROM "user" WHERE "attributes"::jsonb -> 'orgs' ? 'orga'
 
-
 // Check JSON extract value from keys equal to value
 datatypes.JSONQuery("attributes").Equals(value, keys...)
 
@@ -51,10 +52,10 @@ NOTE: SQlite need to build with `json1` tag, e.g: `go build --tags json1`, refer
 ## Date
 
 ```go
-import "gorm.io/datatypes"
+import "github.com/ormy-go/datatypes"
 
 type UserWithDate struct {
-	gorm.Model
+	ormy.Model
 	Name string
 	Date datatypes.Date
 }
@@ -74,10 +75,10 @@ MySQL, PostgreSQL, SQLite, SQLServer are supported.
 Time with nanoseconds is supported for some databases which support for time with fractional second scale.
 
 ```go
-import "gorm.io/datatypes"
+import "github.com/ormy-go/datatypes"
 
 type UserWithTime struct {
-    gorm.Model
+    ormy.Model
     Name string
     Time datatypes.Time
 }
@@ -99,12 +100,12 @@ sqlite, mysql, postgres supported
 
 ```go
 import (
-	"gorm.io/datatypes"
-	"gorm.io/gorm"
+	"github.com/ormy-go/datatypes"
+	"github.com/ormy-go/ormy"
 )
 
 type UserWithJSON struct {
-	gorm.Model
+	ormy.Model
 	Name       string
 	Attributes datatypes.JSON
 }
@@ -129,7 +130,7 @@ datatypes.JSONSet("attributes").Set("age", 20).Set("tags[0]", "tag2").Set("orgs.
 
 DB.Model(&UserWithJSON{}).Where("name = ?", "json-1").UpdateColumn("attributes", datatypes.JSONSet("attributes").Set("age", 20).Set("tags[0]", "tag3").Set("orgs.orga", "orgb"))
 DB.Model(&UserWithJSON{}).Where("name = ?", "json-1").UpdateColumn("attributes", datatypes.JSONSet("attributes").Set("phones", []string{"10085", "10086"}))
-DB.Model(&UserWithJSON{}).Where("name = ?", "json-1").UpdateColumn("attributes", datatypes.JSONSet("attributes").Set("phones", gorm.Expr("CAST(? AS JSON)", `["10085", "10086"]`)))
+DB.Model(&UserWithJSON{}).Where("name = ?", "json-1").UpdateColumn("attributes", datatypes.JSONSet("attributes").Set("phones", ormy.Expr("CAST(? AS JSON)", `["10085", "10086"]`)))
 DB.Model(&UserWithJSON{}).Where("name = ?", "json-1").UpdateColumn("attributes", datatypes.JSONSet("attributes").Set("friend", friend))
 // MySQL
 // UPDATE `user_with_jsons` SET `attributes` = JSON_SET(`attributes`, '$.tags[0]', 'tag3', '$.orgs.orga', 'orgb', '$.age', 20) WHERE name = 'json-1'
@@ -147,7 +148,7 @@ datatypes.JSONSet("attributes").Set("{age}", 20).Set("{tags, 0}", "tag2").Set("{
 
 DB.Model(&UserWithJSON{}).Where("name = ?", "json-1").UpdateColumn("attributes", datatypes.JSONSet("attributes").Set("{age}", 20).Set("{tags, 0}", "tag2").Set("{orgs, orga}", "orgb"))
 DB.Model(&UserWithJSON{}).Where("name = ?", "json-1").UpdateColumn("attributes", datatypes.JSONSet("attributes").Set("{phones}", []string{"10085", "10086"}))
-DB.Model(&UserWithJSON{}).Where("name = ?", "json-1").UpdateColumn("attributes", datatypes.JSONSet("attributes").Set("{phones}", gorm.Expr("?::jsonb", `["10085", "10086"]`)))
+DB.Model(&UserWithJSON{}).Where("name = ?", "json-1").UpdateColumn("attributes", datatypes.JSONSet("attributes").Set("{phones}", ormy.Expr("?::jsonb", `["10085", "10086"]`)))
 DB.Model(&UserWithJSON{}).Where("name = ?", "json-1").UpdateColumn("attributes", datatypes.JSONSet("attributes").Set("{friend}", friend))
 // PostgreSQL
 // UPDATE "user_with_jsons" SET "attributes" = JSONB_SET(JSONB_SET(JSONB_SET("attributes", '{age}', '20'), '{tags, 0}', '"tag2"'), '{orgs, orga}', '"orgb"') WHERE name = 'json-1'
@@ -161,7 +162,7 @@ DB.Model(&UserWithJSON{}).Where("name = ?", "json-1").UpdateColumn("attributes",
 sqlite, mysql, postgres supported
 
 ```go
-import "gorm.io/datatypes"
+import "github.com/ormy-go/datatypes"
 
 type Attribute struct {
 	Sex   int
@@ -173,7 +174,7 @@ type Attribute struct {
 }
 
 type UserWithJSON struct {
-	gorm.Model
+	ormy.Model
 	Name       string
 	Attributes datatypes.JSONType[Attribute]
 }
@@ -215,7 +216,7 @@ NOTE: it's not support json query
 sqlite, mysql, postgres supported
 
 ```go
-import "gorm.io/datatypes"
+import "github.com/ormy-go/datatypes"
 
 type Tag struct {
 	Name  string
@@ -223,7 +224,7 @@ type Tag struct {
 }
 
 type UserWithJSON struct {
-	gorm.Model
+	ormy.Model
 	Name       string
 	Tags       datatypes.JSONSlice[Tag]
 }
@@ -257,7 +258,7 @@ NOTE: it's not support json query and `db.Pluck` method
 mysql supported
 
 ```go
-import "gorm.io/datatypes"
+import "github.com/ormy-go/datatypes"
 
 type Param struct {
     ID          int
@@ -287,10 +288,10 @@ DB.Where(datatypes.JSONArrayQuery("config").Contains("c")).Find(&retMultiple)
 MySQL, PostgreSQL, SQLServer and SQLite are supported.
 
 ```go
-import "gorm.io/datatypes"
+import "github.com/ormy-go/datatypes"
 
 type UserWithUUID struct {
-    gorm.Model
+    ormy.Model
     Name string
     UserUUID datatypes.UUID
 }

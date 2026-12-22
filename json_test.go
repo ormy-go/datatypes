@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"gorm.io/datatypes"
-	"gorm.io/driver/mysql"
-	"gorm.io/gorm"
-	. "gorm.io/gorm/utils/tests"
+	"github.com/ormy-go/datatypes"
+	"github.com/ormy-go/mysql"
+	"github.com/ormy-go/ormy"
+	. "github.com/ormy-go/ormy/utils/tests"
 )
 
 var _ driver.Valuer = &datatypes.JSON{}
@@ -17,7 +17,7 @@ var _ driver.Valuer = &datatypes.JSON{}
 func TestJSON(t *testing.T) {
 	if SupportedDriver("sqlite", "mysql", "postgres") {
 		type UserWithJSON struct {
-			gorm.Model
+			ormy.Model
 			Name       string
 			Attributes datatypes.JSON
 		}
@@ -199,7 +199,7 @@ func TestPostgresJSONSet(t *testing.T) {
 	}
 
 	type UserWithJSON struct {
-		gorm.Model
+		ormy.Model
 		Name       string
 		Attributes datatypes.JSON
 	}
@@ -266,7 +266,7 @@ func TestPostgresJSONSet(t *testing.T) {
 			name:     "update by expr",
 			userName: "json-4",
 			path2value: map[string]interface{}{
-				"{extra}": gorm.Expr("?::jsonb", `["a", "b"]`),
+				"{extra}": ormy.Expr("?::jsonb", `["a", "b"]`),
 			},
 			expect: map[string]interface{}{
 				"extra": []string{"a", "b"},
@@ -322,7 +322,7 @@ func TestPostgresJSONSet(t *testing.T) {
 func TestJSONSet(t *testing.T) {
 	if SupportedDriver("sqlite", "mysql") {
 		type UserWithJSON struct {
-			gorm.Model
+			ormy.Model
 			Name       string
 			Attributes datatypes.JSON
 		}
@@ -429,11 +429,11 @@ func TestJSONSet(t *testing.T) {
 			AssertEqual(t, m["friend"], result)
 
 			if DB.Dialector.Name() == "mysql" {
-				if err := DB.Model(&UserWithJSON{}).Where("name = ?", "json-4").UpdateColumn("attributes", datatypes.JSONSet("attributes").Set("extra", gorm.Expr("CAST(? AS JSON)", `["a", "b"]`))).Error; err != nil {
+				if err := DB.Model(&UserWithJSON{}).Where("name = ?", "json-4").UpdateColumn("attributes", datatypes.JSONSet("attributes").Set("extra", ormy.Expr("CAST(? AS JSON)", `["a", "b"]`))).Error; err != nil {
 					t.Fatalf("failed to update user with json key, got error %v", err)
 				}
 			} else if DB.Dialector.Name() == "sqlite" {
-				if err := DB.Model(&UserWithJSON{}).Where("name = ?", "json-4").UpdateColumn("attributes", datatypes.JSONSet("attributes").Set("extra", gorm.Expr("JSON(?)", `["a", "b"]`))).Error; err != nil {
+				if err := DB.Model(&UserWithJSON{}).Where("name = ?", "json-4").UpdateColumn("attributes", datatypes.JSONSet("attributes").Set("extra", ormy.Expr("JSON(?)", `["a", "b"]`))).Error; err != nil {
 					t.Fatalf("failed to update user with json key, got error %v", err)
 				}
 			}

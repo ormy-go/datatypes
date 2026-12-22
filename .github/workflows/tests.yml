@@ -13,7 +13,7 @@ jobs:
   sqlite:
     strategy:
       matrix:
-        go: ['1.22', '1.21', '1.20']
+        go: ['1.25', stable]
         platform: [ubuntu-latest, macos-latest] # can not run in windows OS
     runs-on: ${{ matrix.platform }}
 
@@ -39,7 +39,7 @@ jobs:
     strategy:
       matrix:
         dbversion: ['mysql:latest', 'mysql:5.7']
-        go: ['1.22', '1.21', '1.20']
+        go: ['1.25', stable]
         platform: [ubuntu-latest]
     runs-on: ${{ matrix.platform }}
 
@@ -82,7 +82,7 @@ jobs:
     strategy:
       matrix:
         dbversion: [ 'mariadb:latest' ]
-        go: ['1.22', '1.21', '1.20']
+        go: ['1.25', stable]
         platform: [ ubuntu-latest ]
     runs-on: ${{ matrix.platform }}
 
@@ -126,7 +126,7 @@ jobs:
     strategy:
       matrix:
         dbversion: ['postgres:latest', 'postgres:11', 'postgres:10']
-        go: ['1.22', '1.21', '1.20']
+        go: ['1.25', stable]
         platform: [ubuntu-latest] # can not run in macOS and widnowsOS
     runs-on: ${{ matrix.platform }}
 
@@ -168,7 +168,7 @@ jobs:
   sqlserver:
     strategy:
       matrix:
-        go: ['1.22', '1.21', '1.20']
+        go: ['1.25', stable]
         platform: [ubuntu-latest] # can not run test in macOS and windows
     runs-on: ${{ matrix.platform }}
 

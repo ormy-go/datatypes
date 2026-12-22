@@ -4,8 +4,8 @@ import (
 	"net/url"
 	"testing"
 
-	"gorm.io/datatypes"
-	. "gorm.io/gorm/utils/tests"
+	"github.com/ormy-go/datatypes"
+	. "github.com/ormy-go/ormy/utils/tests"
 )
 
 func TestURL(t *testing.T) {

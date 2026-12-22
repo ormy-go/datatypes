@@ -11,9 +11,9 @@ import (
 	"strings"
 	"sync"
 
-	"gorm.io/gorm"
-	"gorm.io/gorm/clause"
-	"gorm.io/gorm/schema"
+	"github.com/ormy-go/ormy"
+	"github.com/ormy-go/ormy/clause"
+	"github.com/ormy-go/ormy/schema"
 )
 
 // JSON defined JSON data type, need to implements driver.Valuer, sql.Scanner interface
@@ -78,7 +78,7 @@ func (JSON) GormDataType() string {
 }
 
 // GormDBDataType gorm db data type
-func (JSON) GormDBDataType(db *gorm.DB, field *schema.Field) string {
+func (JSON) GormDBDataType(db *ormy.DB, field *schema.Field) string {
 	switch db.Dialector.Name() {
 	case "sqlite":
 		return "JSON"
@@ -93,7 +93,7 @@ func (JSON) GormDBDataType(db *gorm.DB, field *schema.Field) string {
 // isMariaDB checks whether the dialector is MySQL-compatible and connected
 // to MariaDB, using reflection to avoid a compile-time dependency on
 // gorm.io/driver/mysql.
-func isMariaDB(dialector gorm.Dialector) bool {
+func isMariaDB(dialector ormy.Dialector) bool {
 	if dialector.Name() != "mysql" {
 		return false
 	}
@@ -108,9 +108,9 @@ func isMariaDB(dialector gorm.Dialector) bool {
 	return false
 }
 
-func (js JSON) GormValue(ctx context.Context, db *gorm.DB) clause.Expr {
+func (js JSON) GormValue(ctx context.Context, db *ormy.DB) clause.Expr {
 	if len(js) == 0 {
-		return gorm.Expr("NULL")
+		return ormy.Expr("NULL")
 	}
 
 	data, _ := js.MarshalJSON()
@@ -118,11 +118,11 @@ func (js JSON) GormValue(ctx context.Context, db *gorm.DB) clause.Expr {
 	switch db.Dialector.Name() {
 	case "mysql":
 		if !isMariaDB(db.Dialector) {
-			return gorm.Expr("CAST(? AS JSON)", string(data))
+			return ormy.Expr("CAST(? AS JSON)", string(data))
 		}
 	}
 
-	return gorm.Expr("?", string(data))
+	return ormy.Expr("?", string(data))
 }
 
 // JSONQueryExpression json query expression, implements clause.Expression interface to use as querier
@@ -174,7 +174,7 @@ func (jsonQuery *JSONQueryExpression) Likes(value interface{}, keys ...string) *
 
 // Build implements clause.Expression
 func (jsonQuery *JSONQueryExpression) Build(builder clause.Builder) {
-	if stmt, ok := builder.(*gorm.Statement); ok {
+	if stmt, ok := builder.(*ormy.Statement); ok {
 		switch stmt.Dialector.Name() {
 		case "mysql", "sqlite":
 			switch {
@@ -295,7 +295,7 @@ func JSONOverlaps(column clause.Expression, value string) *JSONOverlapsExpressio
 // Build implements clause.Expression
 // only mysql support JSON_OVERLAPS
 func (json *JSONOverlapsExpression) Build(builder clause.Builder) {
-	if stmt, ok := builder.(*gorm.Statement); ok {
+	if stmt, ok := builder.(*ormy.Statement); ok {
 		switch stmt.Dialector.Name() {
 		case "mysql":
 			builder.WriteString("JSON_OVERLAPS(")
@@ -314,7 +314,7 @@ func Column(col string) columnExpression {
 }
 
 func (col columnExpression) Build(builder clause.Builder) {
-	if stmt, ok := builder.(*gorm.Statement); ok {
+	if stmt, ok := builder.(*ormy.Statement); ok {
 		switch stmt.Dialector.Name() {
 		case "mysql", "sqlite", "postgres":
 			builder.WriteString(stmt.Quote(string(col)))
@@ -382,7 +382,7 @@ func (jsonSet *JSONSetExpression) Set(path string, value interface{}) *JSONSetEx
 // Build implements clause.Expression
 // support mysql, sqlite and postgres
 func (jsonSet *JSONSetExpression) Build(builder clause.Builder) {
-	if stmt, ok := builder.(*gorm.Statement); ok {
+	if stmt, ok := builder.(*ormy.Statement); ok {
 		switch stmt.Dialector.Name() {
 		case "mysql":
 
@@ -411,7 +411,7 @@ func (jsonSet *JSONSetExpression) Build(builder clause.Builder) {
 						stmt.AddVar(builder, string(b))
 						break
 					}
-					stmt.AddVar(builder, gorm.Expr("CAST(? AS JSON)", string(b)))
+					stmt.AddVar(builder, ormy.Expr("CAST(? AS JSON)", string(b)))
 				case reflect.Bool:
 					builder.WriteString(strconv.FormatBool(rv.Bool()))
 				default:
@@ -440,7 +440,7 @@ func (jsonSet *JSONSetExpression) Build(builder clause.Builder) {
 				switch rv.Kind() {
 				case reflect.Slice, reflect.Array, reflect.Struct, reflect.Map:
 					b, _ := json.Marshal(value)
-					stmt.AddVar(builder, gorm.Expr("JSON(?)", string(b)))
+					stmt.AddVar(builder, ormy.Expr("JSON(?)", string(b)))
 				default:
 					stmt.AddVar(builder, value)
 				}
@@ -451,11 +451,11 @@ func (jsonSet *JSONSetExpression) Build(builder clause.Builder) {
 			var expr clause.Expression = columnExpression(jsonSet.column)
 			for path, value := range jsonSet.path2value {
 				if _, ok = value.(clause.Expression); ok {
-					expr = gorm.Expr("JSONB_SET(?,?,?)", expr, path, value)
+					expr = ormy.Expr("JSONB_SET(?,?,?)", expr, path, value)
 					continue
 				} else {
 					b, _ := json.Marshal(value)
-					expr = gorm.Expr("JSONB_SET(?,?,?)", expr, path, string(b))
+					expr = ormy.Expr("JSONB_SET(?,?,?)", expr, path, string(b))
 				}
 			}
 			stmt.AddVar(builder, expr)
@@ -495,7 +495,7 @@ func (json *JSONArrayExpression) In(value interface{}, keys ...string) *JSONArra
 
 // Build implements clause.Expression
 func (json *JSONArrayExpression) Build(builder clause.Builder) {
-	if stmt, ok := builder.(*gorm.Statement); ok {
+	if stmt, ok := builder.(*ormy.Statement); ok {
 		switch stmt.Dialector.Name() {
 		case "mysql":
 			switch {

@@ -7,9 +7,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"gorm.io/gorm"
-	"gorm.io/gorm/clause"
-	"gorm.io/gorm/schema"
+	"github.com/ormy-go/ormy"
+	"github.com/ormy-go/ormy/clause"
+	"github.com/ormy-go/ormy/schema"
 )
 
 // JSONMap defined JSON data type, need to implements driver.Valuer, sql.Scanner interface
@@ -74,7 +74,7 @@ func (m JSONMap) GormDataType() string {
 }
 
 // GormDBDataType gorm db data type
-func (JSONMap) GormDBDataType(db *gorm.DB, field *schema.Field) string {
+func (JSONMap) GormDBDataType(db *ormy.DB, field *schema.Field) string {
 	switch db.Dialector.Name() {
 	case "sqlite":
 		return "JSON"
@@ -88,13 +88,13 @@ func (JSONMap) GormDBDataType(db *gorm.DB, field *schema.Field) string {
 	return ""
 }
 
-func (jm JSONMap) GormValue(ctx context.Context, db *gorm.DB) clause.Expr {
+func (jm JSONMap) GormValue(ctx context.Context, db *ormy.DB) clause.Expr {
 	data, _ := jm.MarshalJSON()
 	switch db.Dialector.Name() {
 	case "mysql":
 		if !isMariaDB(db.Dialector) {
-			return gorm.Expr("CAST(? AS JSON)", string(data))
+			return ormy.Expr("CAST(? AS JSON)", string(data))
 		}
 	}
-	return gorm.Expr("?", string(data))
+	return ormy.Expr("?", string(data))
 }

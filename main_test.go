@@ -5,15 +5,15 @@ import (
 	"os"
 	"path/filepath"
 
-	"gorm.io/driver/mysql"
-	"gorm.io/driver/postgres"
-	"gorm.io/driver/sqlite"
-	"gorm.io/driver/sqlserver"
-	"gorm.io/gorm"
-	"gorm.io/gorm/logger"
+	"github.com/ormy-go/mysql"
+	"github.com/ormy-go/ormy"
+	"github.com/ormy-go/ormy/logger"
+	"github.com/ormy-go/postgres"
+	"github.com/ormy-go/sqlite"
+	"github.com/ormy-go/sqlserver"
 )
 
-var DB *gorm.DB
+var DB *ormy.DB
 
 func init() {
 	var err error
@@ -23,7 +23,7 @@ func init() {
 	}
 }
 
-func OpenTestConnection() (db *gorm.DB, err error) {
+func OpenTestConnection() (db *ormy.DB, err error) {
 	dbDSN := os.Getenv("GORM_DSN")
 	dialect := os.Getenv("GORM_DIALECT")
 	switch dialect {
@@ -32,16 +32,16 @@ func OpenTestConnection() (db *gorm.DB, err error) {
 		if dbDSN == "" {
 			dbDSN = "gorm:gorm@tcp(localhost:9910)/gorm?charset=utf8&parseTime=True&loc=UTC"
 		}
-		db, err = gorm.Open(mysql.Open(dbDSN), &gorm.Config{})
+		db, err = ormy.Open(mysql.Open(dbDSN), &ormy.Config{})
 	case "postgres", "postgres_simple":
 		log.Printf("testing %v...", dialect)
 		if dbDSN == "" {
 			dbDSN = "user=gorm password=gorm dbname=gorm port=9920 sslmode=disable TimeZone=Asia/Shanghai"
 		}
 		if dialect == "postgres" {
-			db, err = gorm.Open(postgres.Open(dbDSN), &gorm.Config{})
+			db, err = ormy.Open(postgres.Open(dbDSN), &ormy.Config{})
 		} else {
-			db, err = gorm.Open(postgres.New(postgres.Config{DSN: dbDSN, PreferSimpleProtocol: true}), &gorm.Config{})
+			db, err = ormy.Open(postgres.New(postgres.Config{DSN: dbDSN, PreferSimpleProtocol: true}), &ormy.Config{})
 		}
 	case "sqlserver":
 		// CREATE LOGIN gorm WITH PASSWORD = 'LoremIpsum86';
@@ -53,10 +53,10 @@ func OpenTestConnection() (db *gorm.DB, err error) {
 		if dbDSN == "" {
 			dbDSN = "sqlserver://gorm:LoremIpsum86@localhost:9930?database=gorm"
 		}
-		db, err = gorm.Open(sqlserver.Open(dbDSN), &gorm.Config{})
+		db, err = ormy.Open(sqlserver.Open(dbDSN), &ormy.Config{})
 	default:
 		log.Println("testing sqlite3...")
-		db, err = gorm.Open(sqlite.Open(filepath.Join(os.TempDir(), "gorm.db")), &gorm.Config{})
+		db, err = ormy.Open(sqlite.Open(filepath.Join(os.TempDir(), "gorm.db")), &ormy.Config{})
 	}
 
 	if debug := os.Getenv("DEBUG"); debug == "true" {

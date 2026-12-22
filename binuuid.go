@@ -6,8 +6,8 @@ import (
 	"errors"
 
 	"github.com/google/uuid"
-	"gorm.io/gorm"
-	"gorm.io/gorm/schema"
+	"github.com/ormy-go/ormy"
+	"github.com/ormy-go/ormy/schema"
 )
 
 // This datatype is similar to datatypes.UUID, major difference being that
@@ -41,7 +41,7 @@ func (BinUUID) GormDataType() string {
 }
 
 // GormDBDataType gorm db data type.
-func (BinUUID) GormDBDataType(db *gorm.DB, field *schema.Field) string {
+func (BinUUID) GormDBDataType(db *ormy.DB, field *schema.Field) string {
 	switch db.Dialector.Name() {
 	case "mysql":
 		return "BINARY(16)"

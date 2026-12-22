@@ -4,8 +4,8 @@ import (
 	"database/sql/driver"
 
 	"github.com/google/uuid"
-	"gorm.io/gorm"
-	"gorm.io/gorm/schema"
+	"github.com/ormy-go/ormy"
+	"github.com/ormy-go/ormy/schema"
 )
 
 // This datatype stores the uuid in the database as a string. To store the uuid
@@ -33,7 +33,7 @@ func (UUID) GormDataType() string {
 }
 
 // GormDBDataType gorm db data type.
-func (UUID) GormDBDataType(db *gorm.DB, field *schema.Field) string {
+func (UUID) GormDBDataType(db *ormy.DB, field *schema.Field) string {
 	switch db.Dialector.Name() {
 	case "mysql":
 		return "LONGTEXT"

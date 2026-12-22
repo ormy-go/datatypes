@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"testing"
 
-	"gorm.io/datatypes"
-	"gorm.io/gorm"
-	. "gorm.io/gorm/utils/tests"
+	"github.com/ormy-go/datatypes"
+	"github.com/ormy-go/ormy"
+	. "github.com/ormy-go/ormy/utils/tests"
 )
 
 var _ driver.Valuer = &datatypes.JSON{}
@@ -16,7 +16,7 @@ var _ driver.Valuer = &datatypes.JSON{}
 func TestJSONMap(t *testing.T) {
 	if SupportedDriver("sqlite", "mysql", "postgres") {
 		type UserWithJSONMap struct {
-			gorm.Model
+			ormy.Model
 			Name       string
 			Attributes datatypes.JSONMap
 		}
@@ -126,7 +126,7 @@ func TestJSONMap(t *testing.T) {
 		AssertEqual(t, result6.Attributes, datatypes.JSONMap{})
 
 		type UserWithJSONMapPtr struct {
-			gorm.Model
+			ormy.Model
 			Name       string
 			Attributes *datatypes.JSONMap
 		}

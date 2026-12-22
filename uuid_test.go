@@ -5,9 +5,9 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"gorm.io/datatypes"
-	"gorm.io/gorm"
-	. "gorm.io/gorm/utils/tests"
+	"github.com/ormy-go/datatypes"
+	"github.com/ormy-go/ormy"
+	. "github.com/ormy-go/ormy/utils/tests"
 )
 
 var _ driver.Valuer = &datatypes.UUID{}
@@ -15,7 +15,7 @@ var _ driver.Valuer = &datatypes.UUID{}
 func TestUUID(t *testing.T) {
 	if SupportedDriver("sqlite", "mysql", "postgres", "sqlserver") {
 		type UserWithUUID struct {
-			gorm.Model
+			ormy.Model
 			Name     string
 			UserUUID datatypes.UUID
 		}
@@ -72,7 +72,7 @@ func TestUUID(t *testing.T) {
 			AssertEqual(t, user.UserUUID.Length(), 36)
 		}
 
-		var tx *gorm.DB
+		var tx *ormy.DB
 		user1 := users[0]
 		AssertEqual(t, user1.UserUUID.IsNil(), false)
 		AssertEqual(t, user1.UserUUID.IsEmpty(), false)
@@ -114,7 +114,7 @@ func TestUUID(t *testing.T) {
 func TestUUIDPtr(t *testing.T) {
 	if SupportedDriver("sqlite", "mysql", "postgres", "sqlserver") {
 		type UserWithUUIDPtr struct {
-			gorm.Model
+			ormy.Model
 			Name     string
 			UserUUID *datatypes.UUID
 		}
