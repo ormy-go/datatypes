@@ -51,8 +51,8 @@ github.com/ormy-go/postgres v0.1.0 h1:shaLSfQ1nuHmN88tyWzvdwp5QO9ysg2aDObBzyJDTL
 github.com/ormy-go/postgres v0.1.0/go.mod h1:qhHLT3wG0HNMPoLDS0NX5zetfArgZ7gVkPp8MjuN0EM=
 github.com/ormy-go/sqlite v0.1.0 h1:jWuXEUWqp0cbZrsy0qys4T+wnlb9ZunnjNZ/Mu3XLIA=
 github.com/ormy-go/sqlite v0.1.0/go.mod h1:hStMEklzBAr1y6KsUpCJJMPPqEYfZEprHDfcz4CSoso=
-github.com/ormy-go/sqlserver v0.1.0 h1:Rvq9vvPcc25yh9d1CTldoBF1IuPv1ZGBBkvVabVElBU=
-github.com/ormy-go/sqlserver v0.1.0/go.mod h1:H/rdpfhmcvGBlHSwPqAxDErS0izJYYZRQGzspdZ8DgI=
+github.com/ormy-go/sqlserver v0.1.1 h1:GkA8kzQm9wKu+5sGcUenY26OYbsNYgjA/96obFhPsv8=
+github.com/ormy-go/sqlserver v0.1.1/go.mod h1:H/rdpfhmcvGBlHSwPqAxDErS0izJYYZRQGzspdZ8DgI=
 github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c h1:+mdjkGKdHQG3305AYmdv1U2eRNDiU2ErMBj1gwrq8eQ=
 github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c/go.mod h1:7rwL4CYBLnjLxUqIJNnCWiEdr3bn6IUYi15bNlnbCCU=
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
